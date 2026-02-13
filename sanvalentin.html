@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>¿Quieres ser mi San Valentín? ❤️</title>
+    <style>
+        body {
+            background-color: #ffccd5;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin-top: 100px;
+            transition: 0.5s;
+        }
+
+        h1 {
+            font-size: 40px;
+            color: #d00000;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            margin: 20px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #siBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        #mensajeFinal {
+            font-size: 35px;
+            color: #b00020;
+            margin-top: 50px;
+            animation: aparecer 1s ease-in-out;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="contenido">
+        <h1>💘 ¿Quieres ser mi San Valentín? 💘</h1>
+        <button id="siBtn" onclick="aceptoSi()">Sí</button>
+        <button id="noBtn" onclick="cambiarNo()">No</button>
+    </div>
+
+    <script>
+        let contador = 0;
+
+        function cambiarNo() {
+            let noBtn = document.getElementById("noBtn");
+            contador++;
+
+            if (contador === 1) {
+                noBtn.innerText = "¿No?";
+            } else if (contador === 2) {
+                noBtn.innerText = "¿Estás segura?";
+            } else if (contador === 3) {
+                noBtn.innerText = "No pues ni modo, no :c";
+            } else if (contador === 4) {
+                noBtn.innerText = "¿Cómo que no memeeee?";
+            } else if (contador === 5) {
+                noBtn.innerText = "Sí o sí aceptas (:";
+                noBtn.innerText = "Sí";
+                noBtn.onclick = aceptoNoConvertido;
+            }
+        }
+
+        function aceptoSi() {
+            mostrarMensaje("Gracias por aceptar meme, te adoro <3 ❤️");
+        }
+
+        function aceptoNoConvertido() {
+            mostrarMensaje("Viste aceptaste (: como te amo mi amor ❤️");
+        }
+
+        function mostrarMensaje(texto) {
+            document.body.style.backgroundColor = "#ff8fab";
+            document.getElementById("contenido").innerHTML =
+                "<div id='mensajeFinal'>" + texto + "</div>";
+        }
+    </script>
+
+</body>
+</html>
